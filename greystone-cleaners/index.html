@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Greystone Cleaners — Professional Dry Cleaning & Garment Care on Highway 280 | Birmingham, AL</title>
+<meta name="description" content="Greystone Cleaners offers professional dry cleaning, laundered shirts, alterations, wedding gown care and household item cleaning on Highway 280, serving Greystone and greater Birmingham, Alabama." />
+<meta name="theme-color" content="#1f5fd6" />
+<style>
+  /* ============================================================
+     GREYSTONE CLEANERS — single-file demo site
+     All CSS inline, all icons inline SVG, no external assets.
+     Renders fully offline. Light + dark themes.
+     ============================================================ */
+
+  :root{
+    /* palette — light (default) */
+    --bg:#f4f7fb;
+    --bg-tint:#eaf0f8;
+    --surface:#ffffff;
+    --surface-2:#eef2f8;
+    --border:#e0e7f1;
+    --border-strong:#cdd9ea;
+    --text:#0f1e33;
+    --muted:#53627c;
+    --faint:#8493ab;
+    --accent:#1f5fd6;
+    --accent-hover:#1747a8;
+    --accent-ink:#ffffff;
+    --accent-soft:rgba(31,95,214,.10);
+    --accent-line:rgba(31,95,214,.22);
+    --ring:rgba(31,95,214,.40);
+    --good:#1f9d63;
+    --shadow-sm:0 1px 2px rgba(15,30,51,.05), 0 1px 3px rgba(15,30,51,.06);
+    --shadow-md:0 8px 24px rgba(15,30,51,.08), 0 2px 6px rgba(15,30,51,.05);
+    --shadow-lg:0 24px 60px rgba(15,30,51,.14);
+
+    --radius:18px;
+    --radius-sm:12px;
+    --radius-lg:26px;
+
+    --maxw:1120px;
+    --gutter:clamp(20px,5vw,40px);
+
+    --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji",sans-serif;
+    --font-serif:Georgia,"Times New Roman",Cambria,"Iowan Old Style",serif;
+    --font-mono:ui-monospace,"Cascadia Code","Segoe UI Mono",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+
+  html[data-theme="dark"]{
+    --bg:#0a1120;
+    --bg-tint:#0e1728;
+    --surface:#111c30;
+    --surface-2:#17233a;
+    --border:#233350;
+    --border-strong:#2e415f;
+    --text:#e9eff8;
+    --muted:#a4b4cf;
+    --faint:#6c7f9d;
+    --accent:#5b93ff;
+    --accent-hover:#77a6ff;
+    --accent-ink:#07142b;
+    --accent-soft:rgba(91,147,255,.14);
+    --accent-line:rgba(91,147,255,.30);
+    --ring:rgba(91,147,255,.45);
+    --good:#3fce8a;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+    --shadow-md:0 10px 30px rgba(0,0,0,.45);
+    --shadow-lg:0 30px 70px rgba(0,0,0,.55);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-sans);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+    transition:background .4s ease, color .4s ease;
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
+
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+  a{color:inherit;text-decoration:none}
+  img,svg{max-width:100%;display:block}
+  h1,h2,h3,h4{margin:0;letter-spacing:-.02em;line-height:1.05;font-weight:700}
+  p{margin:0}
+
+  :focus-visible{outline:3px solid var(--ring);outline-offset:2px;border-radius:6px}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter)}
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    display:inline-flex;align-items:center;gap:9px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1.5px;background:var(--accent-line)}
+
+  .serif-accent{font-family:var(--font-serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+
+  .skip-link{
+    position:absolute;left:12px;top:-60px;z-index:200;
+    background:var(--accent);color:var(--accent-ink);
+    padding:10px 16px;border-radius:10px;font-weight:600;
+    transition:top .2s ease;
+  }
+  .skip-link:focus{top:12px}
+
+  /* ---------------- header ---------------- */
+  header.site{
+    position:sticky;top:0;z-index:100;
+    background:var(--bg);
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter:saturate(140%) blur(12px);
+    -webkit-backdrop-filter:saturate(140%) blur(12px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  header.site.scrolled{border-bottom-color:var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.02em;font-size:19px}
+  .brand .mark{
+    width:38px;height:38px;flex:none;border-radius:11px;
+    background:linear-gradient(150deg,var(--accent),color-mix(in srgb,var(--accent) 55%, #0b2a6b));
+    display:grid;place-items:center;box-shadow:var(--shadow-sm);
+  }
+  .brand .mark svg{width:22px;height:22px}
+  .brand small{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.22em;color:var(--faint);font-weight:500;text-transform:uppercase;margin-top:2px}
+
+  .nav-links{display:flex;align-items:center;gap:6px}
+  .nav-links a{
+    padding:9px 14px;border-radius:10px;color:var(--muted);font-weight:500;font-size:15px;
+    transition:color .2s ease, background .2s ease;
+  }
+  .nav-links a:hover{color:var(--text);background:var(--surface-2)}
+
+  .nav-cta{display:flex;align-items:center;gap:10px}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    font-family:inherit;font-size:15px;font-weight:600;letter-spacing:-.01em;
+    padding:12px 20px;border-radius:12px;border:1px solid transparent;cursor:pointer;
+    transition:transform .18s cubic-bezier(.34,1.56,.64,1), background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+    white-space:nowrap;
+  }
+  .btn svg{width:17px;height:17px;flex:none}
+  .btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:var(--shadow-sm)}
+  .btn-primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .btn-ghost{background:var(--surface);color:var(--text);border-color:var(--border-strong)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+  .btn-lg{padding:16px 26px;font-size:16.5px;border-radius:14px}
+
+  .icon-btn{
+    width:42px;height:42px;border-radius:11px;flex:none;
+    display:grid;place-items:center;cursor:pointer;
+    background:var(--surface);border:1px solid var(--border-strong);color:var(--muted);
+    transition:color .2s ease,border-color .2s ease,transform .2s ease,background .2s ease;
+  }
+  .icon-btn:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-1px)}
+  .icon-btn svg{width:19px;height:19px}
+  .icon-btn .moon{display:none}
+  html[data-theme="dark"] .icon-btn .sun{display:none}
+  html[data-theme="dark"] .icon-btn .moon{display:block}
+
+  /* ---------------- hero ---------------- */
+  .hero{position:relative;padding:clamp(48px,8vw,104px) 0 clamp(40px,6vw,72px);overflow:hidden}
+  .hero-glow{
+    position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(60% 55% at 78% 8%, var(--accent-soft), transparent 70%),
+      radial-gradient(50% 50% at 8% 92%, var(--accent-soft), transparent 70%);
+  }
+  .hero-grid{
+    position:relative;z-index:1;
+    display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center;
+  }
+  .hero-copy{max-width:600px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:13.5px;font-weight:500;color:var(--muted);
+    background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 13px;
+    box-shadow:var(--shadow-sm);
+  }
+  .chip svg{width:15px;height:15px;color:var(--accent);flex:none}
+
+  h1.hero-title{
+    font-size:clamp(40px,7.4vw,74px);
+    line-height:.98;letter-spacing:-.035em;margin-top:20px;
+  }
+  .hero-lede{font-size:clamp(17px,2.2vw,20px);color:var(--muted);margin-top:22px;max-width:52ch}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+  .hero-address{
+    display:flex;align-items:flex-start;gap:12px;margin-top:26px;
+    padding-top:24px;border-top:1px solid var(--border);
+    color:var(--muted);font-size:15px;
+  }
+  .hero-address .pin{
+    width:38px;height:38px;flex:none;border-radius:11px;background:var(--accent-soft);color:var(--accent);
+    display:grid;place-items:center;
+  }
+  .hero-address .pin svg{width:19px;height:19px}
+  .hero-address strong{color:var(--text);font-weight:600;display:block}
+
+  /* hero visual — CSS/SVG garment card, no photo needed */
+  .hero-visual{position:relative}
+  .garment-card{
+    position:relative;border-radius:var(--radius-lg);
+    background:linear-gradient(160deg,var(--surface),var(--surface-2));
+    border:1px solid var(--border);box-shadow:var(--shadow-lg);
+    padding:26px;overflow:hidden;
+  }
+  .garment-card::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 80% at 80% 0%, var(--accent-soft), transparent 60%);
+  }
+  .photo-slot{
+    position:relative;border-radius:18px;overflow:hidden;
+    aspect-ratio:4/3;border:1.5px dashed var(--border-strong);
+    background:
+      repeating-linear-gradient(135deg, transparent 0 22px, color-mix(in srgb,var(--accent) 6%, transparent) 22px 23px),
+      linear-gradient(160deg, var(--bg-tint), var(--surface-2));
+    display:grid;place-items:center;text-align:center;
+  }
+  .photo-slot .ph-inner{display:grid;justify-items:center;gap:10px;padding:20px;color:var(--faint)}
+  .photo-slot svg{width:38px;height:38px;color:var(--accent);opacity:.85}
+  .photo-slot .ph-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .photo-slot .ph-sub{font-size:12.5px;color:var(--faint)}
+
+  .garment-badges{display:flex;gap:10px;margin-top:18px}
+  .g-badge{
+    flex:1;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px 14px;
+    display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow-sm);
+  }
+  .g-badge .k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .g-badge .v{font-weight:700;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+  .g-badge .v svg{width:15px;height:15px;color:var(--accent)}
+
+  .float-tag{
+    position:absolute;right:-10px;top:26px;z-index:2;
+    background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-md);
+    border-radius:14px;padding:12px 15px;display:flex;align-items:center;gap:11px;
+    animation:floaty 5.5s ease-in-out infinite;
+  }
+  .float-tag .dot{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+  .float-tag .dot svg{width:18px;height:18px}
+  .float-tag .t-k{font-size:12px;color:var(--muted)}
+  .float-tag .t-v{font-weight:700;font-size:14px;letter-spacing:-.01em}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+  /* ---------------- marquee strip ---------------- */
+  .marquee{
+    position:relative;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+    background:var(--surface);overflow:hidden;padding:16px 0;margin-top:8px;
+  }
+  .marquee-track{display:flex;gap:0;width:max-content;animation:scroll 34s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-track span{
+    display:inline-flex;align-items:center;gap:20px;padding:0 20px;
+    font-family:var(--font-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;
+  }
+  .marquee-track span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-line)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------------- sections ---------------- */
+  section.block{padding:clamp(56px,9vw,110px) 0}
+  .section-head{max-width:640px;margin-bottom:clamp(32px,5vw,52px)}
+  .section-head h2{font-size:clamp(30px,4.6vw,46px);margin-top:16px;letter-spacing:-.03em}
+  .section-head p{color:var(--muted);margin-top:16px;font-size:17.5px}
+
+  /* services */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .svc{
+    position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow-sm);overflow:hidden;
+    transition:transform .28s cubic-bezier(.34,1.56,.64,1),border-color .28s ease,box-shadow .28s ease;
+  }
+  .svc::after{
+    content:"";position:absolute;left:0;top:0;height:100%;width:3px;background:var(--accent);
+    transform:scaleY(0);transform-origin:top;transition:transform .3s ease;
+  }
+  .svc:hover{transform:translateY(-4px);border-color:var(--border-strong);box-shadow:var(--shadow-md)}
+  .svc:hover::after{transform:scaleY(1)}
+  .svc .ic{
+    width:50px;height:50px;border-radius:14px;background:var(--accent-soft);color:var(--accent);
+    display:grid;place-items:center;margin-bottom:18px;
+  }
+  .svc .ic svg{width:26px;height:26px}
+  .svc h3{font-size:20px;letter-spacing:-.02em}
+  .svc p{color:var(--muted);margin-top:9px;font-size:15px;line-height:1.55}
+
+  /* why choose us */
+  .why{background:var(--bg-tint);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .why-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,60px);align-items:start}
+  .why-list{display:grid;gap:14px}
+  .why-item{
+    display:flex;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:20px 22px;box-shadow:var(--shadow-sm);
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .why-item:hover{transform:translateX(4px);border-color:var(--border-strong)}
+  .why-item .num{
+    font-family:var(--font-mono);font-size:13px;color:var(--accent);font-weight:600;flex:none;
+    width:34px;height:34px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center;
+  }
+  .why-item h3{font-size:17px;letter-spacing:-.01em}
+  .why-item p{color:var(--muted);margin-top:5px;font-size:14.5px}
+
+  .why-aside{
+    position:sticky;top:96px;
+    background:linear-gradient(160deg,var(--surface),var(--surface-2));
+    border:1px solid var(--border);border-radius:var(--radius-lg);padding:30px;box-shadow:var(--shadow-md);
+  }
+  .why-aside .eyebrow{margin-bottom:16px}
+  .why-aside h3{font-size:24px;letter-spacing:-.02em}
+  .why-aside p{color:var(--muted);margin-top:12px;font-size:15px}
+  .why-aside .call-row{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+  .why-aside .big-num{font-size:26px;font-weight:700;letter-spacing:-.02em}
+  .why-aside .big-num a{color:var(--accent)}
+
+  /* hours */
+  .hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,44px);align-items:start}
+  .hours-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:clamp(22px,3vw,32px);box-shadow:var(--shadow-md)}
+  .placeholder-pill{
+    display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:10.5px;
+    letter-spacing:.14em;text-transform:uppercase;color:#a06a00;background:rgba(214,146,20,.14);
+    border:1px solid rgba(214,146,20,.3);border-radius:999px;padding:5px 11px;font-weight:600;
+  }
+  html[data-theme="dark"] .placeholder-pill{color:#f0bd5a;background:rgba(240,189,90,.12);border-color:rgba(240,189,90,.28)}
+  .placeholder-pill svg{width:13px;height:13px}
+  .hours-card h3{font-size:22px;margin:16px 0 4px;letter-spacing:-.02em}
+  .hours-note{color:var(--faint);font-size:13.5px;margin-bottom:10px}
+  .hours-list{list-style:none;margin:14px 0 0;padding:0}
+  .hours-list li{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:13px 4px;border-bottom:1px solid var(--border);font-size:15.5px;
+  }
+  .hours-list li:last-child{border-bottom:0}
+  .hours-list .day{font-weight:600;display:flex;align-items:center;gap:10px}
+  .hours-list .time{color:var(--muted);font-variant-numeric:tabular-nums}
+  .hours-list li.today{background:var(--accent-soft);border-radius:10px;padding-inline:12px;border-bottom-color:transparent}
+  .hours-list li.today .time{color:var(--accent);font-weight:600}
+  .today-tag{
+    font-family:var(--font-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);background:var(--surface);border:1px solid var(--accent-line);border-radius:6px;padding:2px 7px;
+  }
+
+  .visit-card{background:linear-gradient(160deg,var(--surface),var(--surface-2));border:1px solid var(--border);border-radius:var(--radius-lg);padding:clamp(22px,3vw,32px);box-shadow:var(--shadow-sm)}
+  .visit-card h3{font-size:22px;letter-spacing:-.02em}
+  .visit-row{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--border)}
+  .visit-row:last-of-type{border-bottom:0}
+  .visit-row .vi{width:40px;height:40px;flex:none;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+  .visit-row .vi svg{width:19px;height:19px}
+  .visit-row .vk{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .visit-row .vv{font-weight:600;margin-top:2px}
+  .visit-row .vv a:hover{color:var(--accent)}
+
+  /* CTA band */
+  .cta-band{position:relative;overflow:hidden;padding:clamp(52px,7vw,88px) 0}
+  .cta-inner{
+    position:relative;z-index:1;text-align:center;max-width:720px;margin:0 auto;
+    background:linear-gradient(155deg,var(--accent),color-mix(in srgb,var(--accent) 60%, #0a2a70));
+    color:#fff;border-radius:var(--radius-lg);padding:clamp(36px,5vw,58px) clamp(24px,4vw,48px);
+    box-shadow:var(--shadow-lg);
+  }
+  .cta-inner .eyebrow{color:rgba(255,255,255,.85)}
+  .cta-inner .eyebrow::before{background:rgba(255,255,255,.4)}
+  .cta-inner h2{color:#fff;font-size:clamp(28px,4.4vw,44px);margin-top:16px;letter-spacing:-.03em}
+  .cta-inner p{color:rgba(255,255,255,.88);margin-top:16px;font-size:17.5px}
+  .cta-inner .serif-accent{color:#fff}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+  .cta-actions .btn-primary{background:#fff;color:var(--accent)}
+  .cta-actions .btn-primary:hover{background:#eef3ff}
+  .cta-actions .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .cta-actions .btn-ghost:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.1)}
+
+  /* ---------------- footer ---------------- */
+  footer.site{background:var(--bg-tint);border-top:1px solid var(--border);padding:clamp(48px,6vw,72px) 0 32px}
+  .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1.3fr;gap:clamp(28px,5vw,52px)}
+  .foot-brand .brand{margin-bottom:16px}
+  .foot-brand p{color:var(--muted);font-size:15px;max-width:34ch}
+  .foot-col h4{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:16px;font-weight:600}
+  .foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+  .foot-col a{color:var(--muted);font-size:15px;display:inline-flex;align-items:center;gap:10px;transition:color .2s ease}
+  .foot-col a:hover{color:var(--accent)}
+  .foot-col a svg{width:16px;height:16px;color:var(--accent);flex:none}
+
+  /* CSS map placeholder */
+  .map-slot{
+    position:relative;border-radius:16px;overflow:hidden;height:180px;margin-top:6px;
+    border:1px solid var(--border);
+    background:
+      linear-gradient(0deg, color-mix(in srgb,var(--accent) 4%, transparent), transparent),
+      repeating-linear-gradient(0deg, transparent 0 38px, var(--border) 38px 39px),
+      repeating-linear-gradient(90deg, transparent 0 46px, var(--border) 46px 47px),
+      var(--surface-2);
+  }
+  .map-slot .road{position:absolute;height:12px;left:-10%;right:-10%;top:58%;background:color-mix(in srgb,var(--accent) 26%, var(--surface));transform:rotate(-6deg);box-shadow:0 0 0 3px var(--surface)}
+  .map-slot .road.b{top:34%;height:8px;transform:rotate(4deg);background:var(--border-strong)}
+  .map-slot .marker{
+    position:absolute;left:50%;top:52%;transform:translate(-50%,-100%);z-index:2;
+    color:var(--accent);filter:drop-shadow(0 6px 8px rgba(15,30,51,.28));
+  }
+  .map-slot .marker svg{width:40px;height:40px}
+  .map-slot .map-cap{
+    position:absolute;left:12px;bottom:12px;z-index:2;
+    background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 12px;
+    font-size:12.5px;color:var(--muted);box-shadow:var(--shadow-sm);max-width:78%;
+  }
+  .map-slot .map-cap strong{color:var(--text);display:block;font-size:13px}
+
+  .foot-bottom{
+    display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+    margin-top:clamp(36px,5vw,56px);padding-top:24px;border-top:1px solid var(--border);
+    color:var(--faint);font-size:13.5px;
+  }
+  .foot-signoff{font-family:var(--font-serif);font-style:italic;color:var(--muted);font-size:15px}
+
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s cubic-bezier(.22,.61,.36,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------------- responsive ---------------- */
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .hero-visual{max-width:520px}
+    .why-grid{grid-template-columns:1fr}
+    .why-aside{position:static}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .foot-brand{grid-column:1/-1}
+  }
+  @media (max-width:760px){
+    .nav-links{display:none}
+    .services-grid{grid-template-columns:1fr 1fr}
+    .hours-grid{grid-template-columns:1fr}
+    .nav-cta .call-text{display:none}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .services-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .float-tag{display:none}
+    .hero-actions .btn{flex:1 1 auto}
+    .foot-bottom{flex-direction:column;align-items:flex-start}
+  }
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<script>
+  /* Set theme before first paint to avoid a flash for dark-mode visitors */
+  (function(){try{
+    var t=localStorage.getItem("gc-theme");
+    var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.setAttribute("data-theme", t || (d?"dark":"light"));
+  }catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Greystone Cleaners home">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a1.6 1.6 0 0 0-1.6 1.6c0 .9 1.6 1.4 1.6 2.4"/>
+          <path d="M12 7 4 12.5c-.7.5-.3 1.7.6 1.7H7v5.3c0 .8.6 1.5 1.4 1.5h7.2c.8 0 1.4-.7 1.4-1.5V14.2h2.4c.9 0 1.3-1.2.6-1.7L12 7Z"/>
+        </svg>
+      </span>
+      <span>Greystone Cleaners<small>Highway 280 · Birmingham</small></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#why">Why us</a>
+      <a href="#hours">Hours</a>
+      <a href="#visit">Visit</a>
+    </nav>
+
+    <div class="nav-cta">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.3 6.3 0 0 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn-primary" href="tel:+12059913411" aria-label="Call Greystone Cleaners at (205) 991-3411">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 9 4l1 3.5-1.7 1.4a12 12 0 0 0 5.8 5.8L15.5 17l3.5 1 .5 2.5a1.5 1.5 0 0 1-1.6 1.8A16.5 16.5 0 0 1 2.7 6.6 1.5 1.5 0 0 1 4.5 5l2 -1.5Z"/></svg>
+        <span class="call-text">(205)&nbsp;991-3411</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Dry Cleaning &amp; Garment Care</span>
+        <h1 class="hero-title">Crisp, clean, and <span class="serif-accent">cared&nbsp;for</span> — every time.</h1>
+        <p class="hero-lede">Professional dry cleaning, laundry, and alterations for the Greystone and Highway&nbsp;280 community in Birmingham, Alabama. Drop it off, and let us handle the rest.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="tel:+12059913411">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 9 4l1 3.5-1.7 1.4a12 12 0 0 0 5.8 5.8L15.5 17l3.5 1 .5 2.5a1.5 1.5 0 0 1-1.6 1.8A16.5 16.5 0 0 1 2.7 6.6 1.5 1.5 0 0 1 4.5 5l2 -1.5Z"/></svg>
+            Call (205) 991-3411
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#services">Explore our services</a>
+        </div>
+
+        <div class="chips" aria-label="Highlights">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Professional dry cleaning</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Laundry &amp; garment care</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 3.8 8.3 9 9 5.2-.7 9-4 9-9V7l-9-5Z"/></svg>On Highway 280</span>
+        </div>
+
+        <address class="hero-address">
+          <span class="pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.3-6.5-10a6.5 6.5 0 0 1 13 0c0 4.7-6.5 10-6.5 10Z"/><circle cx="12" cy="11" r="2.3"/></svg></span>
+          <span>
+            <strong>Greystone Cleaners</strong>
+            5510 US-280 Ste 101, Birmingham, AL 35242
+          </span>
+        </address>
+      </div>
+
+      <div class="hero-visual">
+        <div class="float-tag" aria-hidden="true">
+          <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span>
+          <span><span class="t-k">Ready when you are</span><span class="t-v">Careful, quality work</span></span>
+        </div>
+        <div class="garment-card">
+          <div class="photo-slot">
+            <div class="ph-inner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.8"/><path d="m4 17 4.5-4.5a2 2 0 0 1 2.8 0L17 18"/><path d="M14 15.5 15.8 14a2 2 0 0 1 2.7 0L21 16.2"/></svg>
+              <span class="ph-label">Your storefront photo here</span>
+              <span class="ph-sub">Swap in a real photo of the shop or team</span>
+            </div>
+          </div>
+          <div class="garment-badges">
+            <div class="g-badge">
+              <span class="k">Care</span>
+              <span class="v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 0-4 4c0 3 4 4.5 4 9 0-4.5 4-6 4-9a4 4 0 0 0-4-4Z"/></svg>Fabric-first</span>
+            </div>
+            <div class="g-badge">
+              <span class="k">Service</span>
+              <span class="v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V9l6-4 6 4v11"/></svg>Local &amp; friendly</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MARQUEE ===================== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Dry Cleaning</span><span>Laundered Shirts</span><span>Alterations &amp; Repairs</span><span>Wedding Gown Care</span><span>Household Items</span><span>Pressing &amp; Finishing</span>
+      <span>Dry Cleaning</span><span>Laundered Shirts</span><span>Alterations &amp; Repairs</span><span>Wedding Gown Care</span><span>Household Items</span><span>Pressing &amp; Finishing</span>
+    </div>
+  </div>
+
+  <!-- ===================== SERVICES ===================== -->
+  <section class="block" id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">What we do</span>
+        <h2>Quality garment care, <span class="serif-accent">from everyday to occasion.</span></h2>
+        <p>A full range of cleaning and tailoring services for your wardrobe and your home. Have something specific in mind? Give us a call and we will let you know how we can help.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="svc reveal">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a1.6 1.6 0 0 0-1.6 1.6c0 .9 1.6 1.4 1.6 2.4"/><path d="M12 7 4 12.5c-.7.5-.3 1.7.6 1.7H7v5.3c0 .8.6 1.5 1.4 1.5h7.2c.8 0 1.4-.7 1.4-1.5V14.2h2.4c.9 0 1.3-1.2.6-1.7L12 7Z"/></svg></span>
+          <h3>Dry Cleaning</h3>
+          <p>Professional dry cleaning for suits, dresses, jackets, and delicate fabrics that need gentle, expert handling.</p>
+        </article>
+
+        <article class="svc reveal">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 3-3 2-3-2-1-3Z"/><path d="M9.5 8 6 10.5V20a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9.5L14.5 8"/></svg></span>
+          <h3>Laundered Shirts</h3>
+          <p>Crisp, professionally laundered and pressed shirts — folded or on hangers, finished the way you like them.</p>
+        </article>
+
+        <article class="svc reveal">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.2 7.8 20 19M8.2 16.2 20 5"/></svg></span>
+          <h3>Alterations &amp; Repairs</h3>
+          <p>Hems, tapering, button repairs, and adjustments so everything fits and looks its best. Ask about your garment.</p>
+        </article>
+
+        <article class="svc reveal">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M9 5l3 2 3-2"/><path d="M12 7c-3 2-5 5-5 9a5 5 0 0 0 10 0c0-4-2-7-5-9Z"/></svg></span>
+          <h3>Wedding Gown Care</h3>
+          <p>Careful cleaning and preservation for wedding gowns and formalwear — the pieces you want to keep beautiful.</p>
+        </article>
+
+        <article class="svc reveal">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 9l1.5 10a1.5 1.5 0 0 0 1.5 1.3h10a1.5 1.5 0 0 0 1.5-1.3L20 9M8 9V6a4 4 0 0 1 8 0v3"/></svg></span>
+          <h3>Household Items</h3>
+          <p>Comforters, bedding, tablecloths, drapes, and other household textiles cleaned and freshened up.</p>
+        </article>
+
+        <article class="svc reveal">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20h14M7 16.5 5.5 20M17 16.5 18.5 20"/><rect x="4.5" y="8.5" width="15" height="8" rx="2"/><path d="M8 8.5V7a4 4 0 0 1 8 0v1.5"/><path d="M12 11.5v2"/></svg></span>
+          <h3>Pressing &amp; Finishing</h3>
+          <p>Professional pressing to bring back a clean, sharp finish on the clothes you already love to wear.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHY US ===================== -->
+  <section class="block why" id="why">
+    <div class="wrap why-grid">
+      <div>
+        <div class="section-head reveal" style="margin-bottom:28px">
+          <span class="eyebrow">Why Greystone</span>
+          <h2>Garment care you can <span class="serif-accent">count on.</span></h2>
+        </div>
+        <div class="why-list">
+          <div class="why-item reveal">
+            <span class="num">01</span>
+            <div><h3>Careful, quality-first cleaning</h3><p>We treat every garment individually, with attention to fabric, care labels, and the details that matter.</p></div>
+          </div>
+          <div class="why-item reveal">
+            <span class="num">02</span>
+            <div><h3>Convenient Highway 280 location</h3><p>Easy to reach for the Greystone corridor and greater Birmingham — drop off and pick up on your schedule.</p></div>
+          </div>
+          <div class="why-item reveal">
+            <span class="num">03</span>
+            <div><h3>Friendly, local service</h3><p>A neighborhood dry cleaner that knows its customers and stands behind its work.</p></div>
+          </div>
+          <div class="why-item reveal">
+            <span class="num">04</span>
+            <div><h3>A full range under one roof</h3><p>From everyday laundry to alterations and special-occasion pieces, we handle it all in one trip.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="why-aside reveal">
+        <span class="eyebrow">Questions?</span>
+        <h3>Talk to us about your garments.</h3>
+        <p>Not sure if we can help with a certain fabric, stain, or repair? The easiest way to find out is to give us a call — we are happy to help.</p>
+        <div class="call-row">
+          <span class="big-num"><a href="tel:+12059913411">(205) 991-3411</a></span>
+          <a class="btn btn-primary" href="tel:+12059913411" style="align-self:flex-start">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 9 4l1 3.5-1.7 1.4a12 12 0 0 0 5.8 5.8L15.5 17l3.5 1 .5 2.5a1.5 1.5 0 0 1-1.6 1.8A16.5 16.5 0 0 1 2.7 6.6 1.5 1.5 0 0 1 4.5 5l2 -1.5Z"/></svg>
+            Call now
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== HOURS + VISIT ===================== -->
+  <section class="block" id="hours">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Hours &amp; location</span>
+        <h2>Stop by when it <span class="serif-accent">works for you.</span></h2>
+      </div>
+
+      <div class="hours-grid" id="visit">
+        <div class="hours-card reveal">
+          <span class="placeholder-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3h.01M10.3 3.9 2.5 17a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>Sample hours — please replace</span>
+          <h3>Store Hours</h3>
+          <p class="hours-note">These are example hours for layout only. Greystone Cleaners should confirm and update them before this site goes live.</p>
+          <ul class="hours-list" id="hoursList">
+            <li data-day="1"><span class="day">Monday</span><span class="time">7:00 AM – 6:00 PM</span></li>
+            <li data-day="2"><span class="day">Tuesday</span><span class="time">7:00 AM – 6:00 PM</span></li>
+            <li data-day="3"><span class="day">Wednesday</span><span class="time">7:00 AM – 6:00 PM</span></li>
+            <li data-day="4"><span class="day">Thursday</span><span class="time">7:00 AM – 6:00 PM</span></li>
+            <li data-day="5"><span class="day">Friday</span><span class="time">7:00 AM – 6:00 PM</span></li>
+            <li data-day="6"><span class="day">Saturday</span><span class="time">8:00 AM – 4:00 PM</span></li>
+            <li data-day="0"><span class="day">Sunday</span><span class="time">Closed</span></li>
+          </ul>
+        </div>
+
+        <div class="visit-card reveal">
+          <h3>Visit &amp; Contact</h3>
+          <div class="visit-row">
+            <span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.3-6.5-10a6.5 6.5 0 0 1 13 0c0 4.7-6.5 10-6.5 10Z"/><circle cx="12" cy="11" r="2.3"/></svg></span>
+            <div><div class="vk">Address</div><div class="vv">5510 US-280 Ste 101,<br>Birmingham, AL 35242</div></div>
+          </div>
+          <div class="visit-row">
+            <span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5 9 4l1 3.5-1.7 1.4a12 12 0 0 0 5.8 5.8L15.5 17l3.5 1 .5 2.5a1.5 1.5 0 0 1-1.6 1.8A16.5 16.5 0 0 1 2.7 6.6 1.5 1.5 0 0 1 4.5 5l2 -1.5Z"/></svg></span>
+            <div><div class="vk">Phone</div><div class="vv"><a href="tel:+12059913411">(205) 991-3411</a></div></div>
+          </div>
+          <div class="visit-row">
+            <span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 3.8 8.3 9 9 5.2-.7 9-4 9-9V7l-9-5Z"/></svg></span>
+            <div><div class="vk">Area served</div><div class="vv" style="font-weight:500;color:var(--muted)">The Greystone / Highway 280 corridor and greater Birmingham, Alabama</div></div>
+          </div>
+          <a class="btn btn-primary" href="tel:+12059913411" style="margin-top:18px;width:100%">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 9 4l1 3.5-1.7 1.4a12 12 0 0 0 5.8 5.8L15.5 17l3.5 1 .5 2.5a1.5 1.5 0 0 1-1.6 1.8A16.5 16.5 0 0 1 2.7 6.6 1.5 1.5 0 0 1 4.5 5l2 -1.5Z"/></svg>
+            Call (205) 991-3411
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA BAND ===================== -->
+  <section class="cta-band">
+    <div class="wrap">
+      <div class="cta-inner reveal">
+        <span class="eyebrow">Ready to drop off?</span>
+        <h2>Let us take care of the <span class="serif-accent">laundry.</span></h2>
+        <p>Give Greystone Cleaners a call and we will help you get your dry cleaning, laundry, and alterations handled.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="tel:+12059913411">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 9 4l1 3.5-1.7 1.4a12 12 0 0 0 5.8 5.8L15.5 17l3.5 1 .5 2.5a1.5 1.5 0 0 1-1.6 1.8A16.5 16.5 0 0 1 2.7 6.6 1.5 1.5 0 0 1 4.5 5l2 -1.5Z"/></svg>
+            Call (205) 991-3411
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#services">See our services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="Greystone Cleaners home">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a1.6 1.6 0 0 0-1.6 1.6c0 .9 1.6 1.4 1.6 2.4"/><path d="M12 7 4 12.5c-.7.5-.3 1.7.6 1.7H7v5.3c0 .8.6 1.5 1.4 1.5h7.2c.8 0 1.4-.7 1.4-1.5V14.2h2.4c.9 0 1.3-1.2.6-1.7L12 7Z"/></svg>
+          </span>
+          <span>Greystone Cleaners<small>Highway 280 · Birmingham</small></span>
+        </a>
+        <p>Professional dry cleaning, laundry, and garment care serving the Greystone / Highway 280 corridor and greater Birmingham, Alabama.</p>
+      </div>
+
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+12059913411"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5 9 4l1 3.5-1.7 1.4a12 12 0 0 0 5.8 5.8L15.5 17l3.5 1 .5 2.5a1.5 1.5 0 0 1-1.6 1.8A16.5 16.5 0 0 1 2.7 6.6 1.5 1.5 0 0 1 4.5 5l2 -1.5Z"/></svg>(205) 991-3411</a></li>
+          <li><a href="https://maps.google.com/?q=5510+US-280+Ste+101+Birmingham+AL+35242" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.3-6.5-10a6.5 6.5 0 0 1 13 0c0 4.7-6.5 10-6.5 10Z"/><circle cx="12" cy="11" r="2.3"/></svg>5510 US-280 Ste 101</a></li>
+          <li style="color:var(--faint);font-size:14px;padding-left:26px">Birmingham, AL 35242</li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Find us on Highway 280</h4>
+        <div class="map-slot" role="img" aria-label="Map placeholder showing the approximate Highway 280 location of Greystone Cleaners">
+          <span class="road b" aria-hidden="true"></span>
+          <span class="road" aria-hidden="true"></span>
+          <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></span>
+          <span class="map-cap"><strong>Greystone Cleaners</strong>5510 US-280 Ste 101 · Map placeholder — embed a live map before launch</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Greystone Cleaners · Birmingham, Alabama</span>
+      <span class="foot-signoff">Clean clothes, kind service — right on 280.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+
+  /* ---- Theme toggle (first-paint theme is set by the head script) ---- */
+  var toggle = document.getElementById("themeToggle");
+  if (toggle){
+    toggle.addEventListener("click", function(){
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("gc-theme", next); } catch(e){}
+    });
+  }
+
+  /* ---- Header shadow on scroll ---- */
+  var header = document.querySelector("header.site");
+  var onScroll = function(){
+    if (header) header.classList.toggle("scrolled", window.scrollY > 8);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, {passive:true});
+
+  /* ---- Highlight today's row in the (placeholder) hours ---- */
+  try {
+    var today = new Date().getDay(); // 0=Sun ... 6=Sat
+    var row = document.querySelector('#hoursList li[data-day="' + today + '"]');
+    if (row){
+      row.classList.add("today");
+      var tag = document.createElement("span");
+      tag.className = "today-tag";
+      tag.textContent = "Today";
+      row.querySelector(".day").appendChild(tag);
+    }
+  } catch(e){}
+
+  /* ---- Current year in footer ---- */
+  var yr = document.getElementById("year");
+  if (yr) yr.textContent = new Date().getFullYear();
+
+  /* ---- Scroll reveal (once), with graceful fallback ---- */
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {threshold:0.12, rootMargin:"0px 0px -8% 0px"});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---- Smooth-scroll fallback for in-page links ---- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(ev){
+      var id = a.getAttribute("href");
+      if (id.length < 2) return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      ev.preventDefault();
+      target.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+      history.replaceState(null, "", id);
+    });
+  });
+})();
+</script>
+</body>
+</html>

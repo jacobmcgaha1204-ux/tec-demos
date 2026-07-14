@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Edition — Neighborhood Coffee Bar in Homewood, AL</title>
+<meta name="description" content="Daily Edition is a neighborhood coffee bar in Homewood, Alabama — fresh coffee, espresso, and pastries. 186 Oxmoor Rd, Homewood. Call (205) 527-8007.">
+<meta name="theme-color" content="#f3ebdc">
+<style>
+  :root{
+    /* ---------- Palette: warm newsprint + espresso ink + caramel spot ---------- */
+    --paper:      #f3ebdc;   /* warm newsprint ground */
+    --paper-2:    #fbf6ec;   /* lifted card surface */
+    --paper-3:    #ece1cd;   /* subtle band / inset */
+    --ink:        #241c13;   /* espresso near-black, warm */
+    --ink-soft:   #6a5d4b;   /* muted body */
+    --ink-faint:  #9a8b73;   /* captions / placeholders */
+    --rule:       rgba(36,28,19,0.16);
+    --rule-strong:rgba(36,28,19,0.34);
+
+    --accent:      #b16a1e;  /* caramel/amber spot */
+    --accent-ink:  #935410;  /* accent dark enough for AA text on paper */
+    --accent-btn:  #8a4d12;  /* button ground — white text passes AA */
+    --accent-btn-h:#6f3d0c;
+
+    --ticker-bg:   #241c13;  /* espresso ticker in both themes */
+    --ticker-ink:  #f3ebdc;
+    --ticker-dot:  #b16a1e;
+
+    --shadow-sm: 0 2px 8px rgba(36,28,19,0.07);
+    --shadow-md: 0 18px 44px rgba(36,28,19,0.14);
+
+    /* ---------- Type ---------- */
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, system-ui, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+    --fs-mast:  clamp(2.6rem, 8.2vw, 5.6rem);
+    --fs-h1:    clamp(2.4rem, 6vw, 4.4rem);
+    --fs-h2:    clamp(1.65rem, 3.4vw, 2.55rem);
+    --fs-h3:    clamp(1.12rem, 1.6vw, 1.35rem);
+    --fs-body:  clamp(1rem, 0.97rem + 0.22vw, 1.12rem);
+    --fs-small: 0.84rem;
+    --fs-label: 0.7rem;
+
+    --r-sm:6px; --r-md:12px; --r-lg:18px;
+    --sp-sec: clamp(3.5rem, 8vw, 6.5rem);
+
+    color-scheme: light dark;
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:      #17110b;
+      --paper-2:    #201810;
+      --paper-3:    #281e13;
+      --ink:        #f2e8d8;
+      --ink-soft:   #b3a48c;
+      --ink-faint:  #7d6f59;
+      --rule:       rgba(242,232,216,0.15);
+      --rule-strong:rgba(242,232,216,0.30);
+      --accent:      #e0a34f;
+      --accent-ink:  #e8ad5c;
+      --accent-btn:  #c07a25;
+      --accent-btn-h:#d98f3a;
+      --ticker-bg:   #0f0b07;
+      --ticker-ink:  #f2e8d8;
+      --ticker-dot:  #e0a34f;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.45);
+      --shadow-md: 0 18px 44px rgba(0,0,0,0.55);
+    }
+  }
+
+  /* Manual toggle wins in both directions */
+  :root[data-theme="light"]{
+    --paper:#f3ebdc; --paper-2:#fbf6ec; --paper-3:#ece1cd;
+    --ink:#241c13; --ink-soft:#6a5d4b; --ink-faint:#9a8b73;
+    --rule:rgba(36,28,19,0.16); --rule-strong:rgba(36,28,19,0.34);
+    --accent:#b16a1e; --accent-ink:#935410; --accent-btn:#8a4d12; --accent-btn-h:#6f3d0c;
+    --ticker-bg:#241c13; --ticker-ink:#f3ebdc; --ticker-dot:#b16a1e;
+    --shadow-sm:0 2px 8px rgba(36,28,19,0.07); --shadow-md:0 18px 44px rgba(36,28,19,0.14);
+  }
+  :root[data-theme="dark"]{
+    --paper:#17110b; --paper-2:#201810; --paper-3:#281e13;
+    --ink:#f2e8d8; --ink-soft:#b3a48c; --ink-faint:#7d6f59;
+    --rule:rgba(242,232,216,0.15); --rule-strong:rgba(242,232,216,0.30);
+    --accent:#e0a34f; --accent-ink:#e8ad5c; --accent-btn:#c07a25; --accent-btn-h:#d98f3a;
+    --ticker-bg:#0f0b07; --ticker-ink:#f2e8d8; --ticker-dot:#e0a34f;
+    --shadow-sm:0 2px 8px rgba(0,0,0,0.45); --shadow-md:0 18px 44px rgba(0,0,0,0.55);
+  }
+
+  /* ---------- Base ---------- */
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:var(--fs-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--accent); color:#fff; }
+  svg{ display:block; }
+  a{ color:inherit; text-decoration:none; }
+  p{ margin:0; }
+  h1,h2,h3,h4{ margin:0; line-height:1.04; font-weight:normal; }
+  img{ max-width:100%; }
+
+  .wrap{ width:100%; max-width:1120px; margin-inline:auto; padding-inline:clamp(1.1rem,4vw,2.2rem); }
+  section{ padding-block:var(--sp-sec); }
+
+  .serif{ font-family:var(--serif); }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:var(--fs-label);
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--accent-ink);
+    font-weight:600;
+  }
+  .deck{ color:var(--ink-soft); }
+
+  a.txtlink{ color:var(--accent-ink); border-bottom:1px solid var(--rule-strong); transition:border-color .2s ease; }
+  a.txtlink:hover{ border-color:var(--accent-ink); }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2.5px solid var(--accent-ink);
+    outline-offset:3px;
+    border-radius:3px;
+  }
+
+  .skip{
+    position:absolute; left:-999px; top:0; z-index:100;
+    background:var(--ink); color:var(--paper);
+    padding:.7rem 1.1rem; border-radius:0 0 var(--r-sm) 0; font-family:var(--mono); font-size:.8rem;
+  }
+  .skip:focus{ left:0; }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:.55rem;
+    font-family:var(--sans); font-weight:650; font-size:.98rem;
+    padding:.9rem 1.4rem; border-radius:var(--r-sm);
+    border:1px solid transparent; cursor:pointer;
+    transition:transform .18s cubic-bezier(.34,1.56,.64,1), background .2s ease, box-shadow .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn svg{ width:18px; height:18px; }
+  .btn-primary{ background:var(--accent-btn); color:#fff; box-shadow:var(--shadow-sm); }
+  .btn-primary:hover{ background:var(--accent-btn-h); transform:translateY(-2px); box-shadow:var(--shadow-md); }
+  .btn-ghost{ background:transparent; color:var(--ink); border-color:var(--rule-strong); }
+  .btn-ghost:hover{ border-color:var(--ink); transform:translateY(-2px); }
+
+  /* ---------- Masthead ---------- */
+  .masthead{ border-bottom:3px double var(--rule-strong); background:var(--paper); }
+  .mast-top{
+    display:flex; align-items:center; justify-content:space-between; gap:1rem;
+    padding-block:.6rem; border-bottom:1px solid var(--rule);
+    font-family:var(--mono); font-size:var(--fs-label); letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .mast-top .dateline{ display:flex; align-items:center; gap:.5rem; }
+  .mast-top .pulse{ width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 0 var(--accent); animation:pulse 2.6s ease-out infinite; }
+  @keyframes pulse{ 0%{ box-shadow:0 0 0 0 rgba(177,106,30,.5);} 70%{ box-shadow:0 0 0 7px rgba(177,106,30,0);} 100%{ box-shadow:0 0 0 0 rgba(177,106,30,0);} }
+  .mast-top .place{ display:none; }
+  @media (min-width:640px){ .mast-top .place{ display:inline; } }
+
+  .theme-toggle{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:34px; height:34px; border-radius:50%;
+    background:transparent; border:1px solid var(--rule-strong); color:var(--ink);
+    cursor:pointer; transition:transform .3s cubic-bezier(.34,1.56,.64,1), border-color .2s ease;
+  }
+  .theme-toggle:hover{ transform:rotate(18deg); border-color:var(--ink); }
+  .theme-toggle svg{ width:16px; height:16px; }
+  .theme-moon{ display:none; }
+  :root[data-theme="dark"] .theme-sun{ display:none; }
+  :root[data-theme="dark"] .theme-moon{ display:block; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .theme-sun{ display:none; }
+    :root:not([data-theme="light"]) .theme-moon{ display:block; }
+  }
+
+  .nameplate{ text-align:center; padding-block:clamp(1.1rem,3.4vw,1.9rem) clamp(.7rem,2vw,1.1rem); }
+  .nameplate .the{
+    font-family:var(--mono); font-size:.72rem; letter-spacing:.42em; text-transform:uppercase;
+    color:var(--ink-soft); margin-bottom:.5rem;
+  }
+  .nameplate h1{
+    font-family:var(--serif); font-weight:700;
+    font-size:var(--fs-mast); letter-spacing:-0.02em; line-height:.9;
+  }
+  .nameplate .sub{
+    margin-top:.7rem; font-family:var(--mono); font-size:var(--fs-label);
+    letter-spacing:.22em; text-transform:uppercase; color:var(--accent-ink);
+  }
+
+  .mast-nav{
+    display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.4rem 1.5rem;
+    border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+    padding-block:.7rem;
+    font-family:var(--mono); font-size:.74rem; letter-spacing:.16em; text-transform:uppercase;
+  }
+  .mast-nav a{ color:var(--ink-soft); transition:color .2s ease; }
+  .mast-nav a:hover{ color:var(--accent-ink); }
+  .mast-nav .callchip{
+    display:inline-flex; align-items:center; gap:.45rem;
+    color:var(--accent-ink); font-weight:600;
+  }
+  .mast-nav .callchip svg{ width:14px; height:14px; }
+
+  /* ---------- Hero ---------- */
+  .hero{ padding-top:clamp(2.5rem,6vw,4.5rem); padding-bottom:0; }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(1.6rem,4vw,3.2rem); align-items:center;
+  }
+  .lead .kicker{ margin-bottom:1.1rem; }
+  .lead h2{
+    font-family:var(--serif); font-weight:700; font-size:var(--fs-h1);
+    letter-spacing:-0.02em; line-height:1.02;
+  }
+  .lead h2 em{ font-style:italic; color:var(--accent-ink); }
+  .lead .standfirst{
+    margin-top:1.3rem; max-width:42ch; font-size:1.08rem; color:var(--ink-soft);
+    border-left:3px solid var(--accent); padding-left:1rem;
+  }
+  .cta-row{ display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.8rem; }
+  .byline{
+    margin-top:1.6rem; padding-top:1.1rem; border-top:1px solid var(--rule);
+    display:flex; flex-wrap:wrap; gap:.4rem 1.4rem;
+    font-family:var(--mono); font-size:var(--fs-small); color:var(--ink-soft); letter-spacing:.02em;
+  }
+  .byline b{ color:var(--ink); font-weight:600; }
+
+  /* Lead photo placeholder */
+  .lead-photo{
+    position:relative; border:1px solid var(--rule-strong); border-radius:var(--r-md);
+    background:
+      repeating-linear-gradient(45deg, transparent 0 14px, rgba(36,28,19,0.035) 14px 15px),
+      radial-gradient(120% 90% at 30% 20%, var(--paper-2), var(--paper-3));
+    aspect-ratio:4/5; overflow:hidden; box-shadow:var(--shadow-md);
+  }
+  .lead-photo .frame-note{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.9rem;
+    text-align:center; padding:1.5rem;
+  }
+  .lead-photo .frame-note .cupwrap{ color:var(--accent); }
+  .lead-photo .frame-note .lbl{
+    font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.16em; text-transform:uppercase; color:var(--ink-faint);
+  }
+  .lead-photo .cap{
+    position:absolute; left:0; right:0; bottom:0;
+    background:linear-gradient(to top, rgba(36,28,19,.82), rgba(36,28,19,0));
+    color:#f3ebdc; padding:1.5rem 1rem .8rem;
+    font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase;
+  }
+
+  /* ---------- Steam animation ---------- */
+  .steam path{ opacity:0; transform-origin:center; animation:steam 3.4s ease-in-out infinite; }
+  .steam path:nth-child(2){ animation-delay:.5s; }
+  .steam path:nth-child(3){ animation-delay:1s; }
+  @keyframes steam{
+    0%{ opacity:0; transform:translateY(4px) scaleY(.7); }
+    30%{ opacity:.85; }
+    70%{ opacity:.4; }
+    100%{ opacity:0; transform:translateY(-9px) scaleY(1.1); }
+  }
+
+  /* ---------- Ticker ---------- */
+  .ticker{ margin-top:clamp(2.5rem,6vw,4rem); background:var(--ticker-bg); color:var(--ticker-ink); overflow:hidden; border-block:1px solid var(--rule); }
+  .ticker-track{ display:flex; width:max-content; animation:scroll 32s linear infinite; }
+  .ticker:hover .ticker-track{ animation-play-state:paused; }
+  .ticker .chunk{ display:flex; }
+  .ticker .item{
+    display:flex; align-items:center; gap:.8rem; padding:.85rem 1.6rem; white-space:nowrap;
+    font-family:var(--mono); font-size:.78rem; letter-spacing:.14em; text-transform:uppercase;
+  }
+  .ticker .bean{ width:7px; height:11px; border-radius:60% 60% 55% 55%/ 60% 60% 45% 45%; background:var(--ticker-dot); transform:rotate(18deg); position:relative; }
+  .ticker .bean::after{ content:""; position:absolute; inset:0; margin:auto; width:1px; height:8px; background:var(--ticker-bg); border-radius:2px; }
+  @keyframes scroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+  /* ---------- Section head ---------- */
+  .sec-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:2.4rem; border-bottom:2px solid var(--rule-strong); padding-bottom:1rem; }
+  .sec-head h3{ font-family:var(--serif); font-weight:700; font-size:var(--fs-h2); letter-spacing:-0.01em; }
+  .sec-head .idx{ font-family:var(--mono); font-size:var(--fs-label); letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint); }
+
+  /* ---------- Menu sections ---------- */
+  .replace-note{
+    display:inline-flex; align-items:center; gap:.5rem; margin-bottom:1.8rem;
+    background:var(--paper-3); border:1px dashed var(--rule-strong); border-radius:var(--r-sm);
+    padding:.55rem .85rem; font-family:var(--mono); font-size:var(--fs-small); color:var(--ink-soft); letter-spacing:.02em;
+  }
+  .replace-note svg{ width:15px; height:15px; color:var(--accent-ink); flex:none; }
+
+  .menu-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:0; border-top:1px solid var(--rule); }
+  .menu-card{
+    position:relative; padding:1.8rem 1.7rem;
+    border-bottom:1px solid var(--rule); border-right:1px solid var(--rule);
+    transition:background .25s ease;
+  }
+  .menu-card:nth-child(2n){ border-right:none; }
+  .menu-card:hover{ background:var(--paper-2); }
+  .menu-card .card-top{ display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1rem; }
+  .menu-card .sec-tag{ font-family:var(--mono); font-size:var(--fs-label); letter-spacing:.18em; text-transform:uppercase; color:var(--accent-ink); }
+  .menu-card .sample-pill{
+    font-family:var(--mono); font-size:.6rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-faint); border:1px solid var(--rule); border-radius:20px; padding:.2rem .5rem;
+  }
+  .menu-card .icon{ color:var(--accent); margin-bottom:.9rem; }
+  .menu-card .icon svg{ width:30px; height:30px; }
+  .menu-card h4{ font-family:var(--serif); font-weight:700; font-size:var(--fs-h3); margin-bottom:.5rem; }
+  .menu-card p{ color:var(--ink-soft); font-size:.98rem; }
+
+  /* ---------- About / Visit ---------- */
+  .about{ background:var(--paper-2); border-block:1px solid var(--rule); }
+  .about-grid{ display:grid; grid-template-columns:1.4fr 1fr; gap:clamp(1.8rem,4vw,3.5rem); align-items:start; }
+  .story{ column-gap:2rem; }
+  .story .lede-first::first-letter{
+    font-family:var(--serif); font-weight:700; float:left; font-size:3.6em; line-height:.72;
+    padding:.06em .12em 0 0; color:var(--accent-ink);
+  }
+  .story p{ color:var(--ink-soft); }
+  .story p + p{ margin-top:1.1rem; }
+  .placeholder-tag{
+    display:inline-block; margin-top:1.4rem;
+    font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.06em; color:var(--ink-faint);
+    border-top:1px dashed var(--rule-strong); padding-top:.8rem;
+  }
+
+  .visit-card{
+    background:var(--paper); border:1px solid var(--rule-strong); border-radius:var(--r-md);
+    padding:1.6rem 1.5rem; box-shadow:var(--shadow-sm);
+  }
+  .visit-card h4{ font-family:var(--serif); font-weight:700; font-size:var(--fs-h3); margin-bottom:1.1rem; padding-bottom:.8rem; border-bottom:1px solid var(--rule); }
+  .info-row{ display:flex; gap:.8rem; padding-block:.75rem; border-bottom:1px solid var(--rule); }
+  .info-row:last-of-type{ border-bottom:none; }
+  .info-row .ico{ color:var(--accent-ink); flex:none; margin-top:.15rem; }
+  .info-row .ico svg{ width:18px; height:18px; }
+  .info-row .k{ font-family:var(--mono); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:.15rem; }
+  .info-row .v{ font-size:.98rem; }
+  .visit-card .btn{ margin-top:1.3rem; width:100%; justify-content:center; }
+
+  /* ---------- Hours ---------- */
+  .hours-grid{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.8rem,4vw,3.2rem); align-items:center; }
+  .hours-table{ border-top:2px solid var(--rule-strong); }
+  .hours-row{
+    display:flex; align-items:baseline; justify-content:space-between; gap:1rem;
+    padding-block:1rem; border-bottom:1px solid var(--rule);
+  }
+  .hours-row .day{ font-family:var(--serif); font-weight:700; font-size:1.15rem; }
+  .hours-row .leader{ flex:1; border-bottom:1px dotted var(--rule-strong); margin-bottom:.35rem; min-width:20px; }
+  .hours-row .time{ font-family:var(--mono); font-size:.82rem; letter-spacing:.06em; color:var(--ink-faint); text-transform:uppercase; }
+  .hours-note{
+    margin-top:1.4rem; display:flex; align-items:center; gap:.55rem;
+    font-family:var(--mono); font-size:var(--fs-small); color:var(--ink-soft);
+  }
+  .hours-note svg{ width:15px; height:15px; color:var(--accent-ink); flex:none; }
+
+  .hours-aside{ text-align:center; padding:2rem 1.5rem; }
+  .hours-aside .bigcup{ color:var(--accent); display:inline-block; }
+  .hours-aside .bigcup svg{ width:88px; height:88px; }
+  .hours-aside h4{ font-family:var(--serif); font-weight:700; font-size:var(--fs-h3); margin:1rem 0 .5rem; }
+  .hours-aside p{ color:var(--ink-soft); max-width:34ch; margin-inline:auto; font-size:.98rem; }
+  .hours-aside .btn{ margin-top:1.4rem; }
+
+  /* ---------- Colophon / footer ---------- */
+  .colophon{ background:var(--ticker-bg); color:var(--ticker-ink); border-top:3px double var(--rule-strong); }
+  .colophon a{ color:var(--ticker-ink); }
+  .col-grid{ display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:2.2rem; padding-block:clamp(3rem,6vw,4.5rem); }
+  .col-name{ font-family:var(--serif); font-weight:700; font-size:1.9rem; letter-spacing:-0.01em; margin-bottom:.7rem; }
+  .col-tag{ font-family:var(--serif); font-style:italic; font-size:1.15rem; color:var(--accent); max-width:30ch; line-height:1.4; }
+  .col-h{ font-family:var(--mono); font-size:var(--fs-label); letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:1rem; }
+  .col-list{ display:flex; flex-direction:column; gap:.7rem; }
+  .col-list a, .col-list span{ display:flex; gap:.6rem; align-items:flex-start; font-size:.95rem; opacity:.9; }
+  .col-list a{ transition:opacity .2s ease; }
+  .col-list a:hover{ opacity:1; color:var(--accent); }
+  .col-list svg{ width:16px; height:16px; flex:none; margin-top:.18rem; color:var(--accent); }
+  .col-foot{
+    border-top:1px solid rgba(255,255,255,0.12); padding-block:1.3rem;
+    display:flex; flex-wrap:wrap; gap:.6rem 1.5rem; align-items:center; justify-content:space-between;
+    font-family:var(--mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; opacity:.7;
+  }
+
+  /* ---------- Reveal (progressive enhancement) ---------- */
+  html.has-js .reveal{ opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1); }
+  html.has-js .reveal.in{ opacity:1; transform:none; }
+
+  @media (prefers-reduced-motion:reduce){
+    html{ scroll-behavior:auto; }
+    .ticker-track, .steam path, .mast-top .pulse{ animation:none; }
+    .steam path{ opacity:.5; }
+    html.has-js .reveal{ opacity:1; transform:none; transition:none; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .lead-photo{ aspect-ratio:16/11; max-width:480px; }
+    .about-grid{ grid-template-columns:1fr; }
+    .hours-grid{ grid-template-columns:1fr; }
+    .col-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:560px){
+    .menu-grid{ grid-template-columns:1fr; }
+    .menu-card{ border-right:none !important; }
+    .col-grid{ grid-template-columns:1fr; gap:2rem; }
+    .cta-row .btn{ flex:1 1 auto; justify-content:center; }
+    .mast-nav{ gap:.35rem 1rem; font-size:.68rem; }
+  }
+</style>
+</head>
+<body>
+  <a class="skip" href="#lead">Skip to content</a>
+
+  <!-- ===================== MASTHEAD ===================== -->
+  <header class="masthead">
+    <div class="wrap">
+      <div class="mast-top">
+        <div class="dateline">
+          <span class="pulse" aria-hidden="true"></span>
+          <span id="dateline">Today&rsquo;s Edition</span>
+        </div>
+        <span class="place">Homewood &middot; Greater Birmingham, Alabama</span>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">
+          <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+
+      <div class="nameplate">
+        <div class="the">The</div>
+        <h1>Daily Edition</h1>
+        <div class="sub">A Neighborhood Coffee Bar &middot; Homewood, AL</div>
+      </div>
+
+      <nav class="mast-nav" aria-label="Primary">
+        <a href="#lead">Front Page</a>
+        <a href="#menu">The Menu</a>
+        <a href="#about">Visit Us</a>
+        <a href="#hours">Hours</a>
+        <a class="callchip" href="tel:+12055278007">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg>
+          (205) 527-8007
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== HERO / FRONT PAGE ===================== -->
+  <section class="hero" id="lead">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="lead">
+          <div class="eyebrow kicker reveal">The morning read, poured fresh</div>
+          <h2 class="reveal">Your daily cup, <em>right here in&nbsp;Homewood.</em></h2>
+          <p class="standfirst reveal">Fresh coffee, honest espresso, and a warm place to start the day &mdash; a neighborhood café on Oxmoor Road serving Homewood and greater Birmingham.</p>
+          <div class="cta-row reveal">
+            <a class="btn btn-primary" href="tel:+12055278007">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg>
+              Call (205) 527-8007
+            </a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Daily+Edition+186+Oxmoor+Rd+Homewood+AL+35209" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Get Directions
+            </a>
+          </div>
+          <div class="byline reveal">
+            <span><b>Find us</b> &nbsp;186 Oxmoor Rd, Ste 116, Homewood, AL 35209</span>
+            <span><b>Serving</b> &nbsp;Homewood &amp; greater Birmingham</span>
+          </div>
+        </div>
+
+        <div class="lead-photo reveal" role="img" aria-label="Placeholder for a photo of the Daily Edition café">
+          <div class="frame-note">
+            <span class="cupwrap" aria-hidden="true">
+              <svg width="62" height="62" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <g class="steam" stroke-width="2.6">
+                  <path d="M25 15c-2-2.6 2-4.4 0-7"/>
+                  <path d="M32 15c-2-2.6 2-4.4 0-7"/>
+                  <path d="M39 15c-2-2.6 2-4.4 0-7"/>
+                </g>
+                <path d="M14 26h34v9a15 15 0 0 1-15 15h-4a15 15 0 0 1-15-15z"/>
+                <path d="M48 29h4a6 6 0 0 1 0 12h-4"/>
+                <path d="M12 57h40"/>
+              </svg>
+            </span>
+            <span class="lbl">Your café photo here</span>
+          </div>
+          <div class="cap">Photo &mdash; the counter, the crema, a Homewood morning</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="chunk">
+          <span class="item"><span class="bean"></span>Fresh Coffee, Poured Daily</span>
+          <span class="item"><span class="bean"></span>Espresso &amp; Pour-Over</span>
+          <span class="item"><span class="bean"></span>Pastries Baked Fresh</span>
+          <span class="item"><span class="bean"></span>Cold Brew &amp; Iced</span>
+          <span class="item"><span class="bean"></span>A Neighborhood Café in Homewood</span>
+        </div>
+        <div class="chunk">
+          <span class="item"><span class="bean"></span>Fresh Coffee, Poured Daily</span>
+          <span class="item"><span class="bean"></span>Espresso &amp; Pour-Over</span>
+          <span class="item"><span class="bean"></span>Pastries Baked Fresh</span>
+          <span class="item"><span class="bean"></span>Cold Brew &amp; Iced</span>
+          <span class="item"><span class="bean"></span>A Neighborhood Café in Homewood</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MENU SECTIONS ===================== -->
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h3>The Menu</h3>
+        <span class="idx">Sections A&ndash;D</span>
+      </div>
+
+      <div class="replace-note reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+        Sample menu &mdash; replace these categories with Daily Edition&rsquo;s real items &amp; prices.
+      </div>
+
+      <div class="menu-grid">
+        <article class="menu-card reveal">
+          <div class="card-top"><span class="sec-tag">Sec. A</span><span class="sample-pill">Sample</span></div>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16h22v6a10 10 0 0 1-10 10h-2A10 10 0 0 1 8 22z"/><path d="M30 18h3a4 4 0 0 1 0 8h-3"/><path d="M15 8c-1.4-1.6 1.4-2.8 0-4.4M21 8c-1.4-1.6 1.4-2.8 0-4.4"/></svg>
+          </div>
+          <h4>Espresso</h4>
+          <p>Pulled to order &mdash; the espresso-bar standards, from a straight shot to warm milk drinks.</p>
+        </article>
+
+        <article class="menu-card reveal">
+          <div class="card-top"><span class="sec-tag">Sec. B</span><span class="sample-pill">Sample</span></div>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h20l-2 6H12z"/><path d="M12 12l3 20h10l3-20"/><path d="M16 20h8"/></svg>
+          </div>
+          <h4>Drip &amp; Pour-Over</h4>
+          <p>Fresh-brewed batch coffee and hand-poured single cups, made a mug at a time.</p>
+        </article>
+
+        <article class="menu-card reveal">
+          <div class="card-top"><span class="sec-tag">Sec. C</span><span class="sample-pill">Sample</span></div>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24c0-6 6-10 14-10s14 4 14 10z"/><path d="M6 24h28v3a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path d="M14 18l2-3M20 17l2-3M26 18l2-3"/></svg>
+          </div>
+          <h4>Pastries</h4>
+          <p>A rotating case of fresh-baked morning pastries and something sweet for the afternoon.</p>
+        </article>
+
+        <article class="menu-card reveal">
+          <div class="card-top"><span class="sec-tag">Sec. D</span><span class="sample-pill">Sample</span></div>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12h16l-2 20a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2z"/><path d="M11 12h18"/><path d="M20 6v6M20 6l4 2M20 6l-4 2"/><path d="M15 22h10"/></svg>
+          </div>
+          <h4>Cold Drinks</h4>
+          <p>Iced coffee, cold brew, and refreshers &mdash; for those warm Alabama afternoons.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT / VISIT ===================== -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h3>Visit Us</h3>
+        <span class="idx">About &middot; Homewood, AL</span>
+      </div>
+
+      <div class="about-grid">
+        <div class="story reveal">
+          <p class="lede-first">Daily Edition is a neighborhood coffee bar on Oxmoor Road &mdash; the kind of everyday spot where the regulars get a nod and first-timers leave as regulars. Whether it&rsquo;s the first cup before work or a slow afternoon with a book, the door&rsquo;s open and the coffee&rsquo;s on.</p>
+          <p>Come in for a fresh pour, a shot of espresso, and a warm corner of Homewood to sit in. We&rsquo;d love to see you.</p>
+          <span class="placeholder-tag">Placeholder story &mdash; replace with Daily Edition&rsquo;s own words: how it started, what makes it yours, who you&rsquo;re for.</span>
+        </div>
+
+        <aside class="visit-card reveal">
+          <h4>Find the café</h4>
+          <div class="info-row">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div>
+              <div class="k">Address</div>
+              <div class="v">186 Oxmoor Rd, Ste 116<br>Homewood, AL 35209</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg></span>
+            <div>
+              <div class="k">Phone</div>
+              <div class="v"><a class="txtlink" href="tel:+12055278007">(205) 527-8007</a></div>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span>
+            <div>
+              <div class="k">Area served</div>
+              <div class="v">Homewood &amp; greater Birmingham, AL</div>
+            </div>
+          </div>
+          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Daily+Edition+186+Oxmoor+Rd+Homewood+AL+35209" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            Open in Maps
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOURS ===================== -->
+  <section class="hours" id="hours">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h3>Hours</h3>
+        <span class="idx">When we&rsquo;re open</span>
+      </div>
+
+      <div class="hours-grid">
+        <div class="reveal">
+          <div class="hours-table">
+            <div class="hours-row"><span class="day">Mon &ndash; Fri</span><span class="leader"></span><span class="time">Add hours</span></div>
+            <div class="hours-row"><span class="day">Saturday</span><span class="leader"></span><span class="time">Add hours</span></div>
+            <div class="hours-row"><span class="day">Sunday</span><span class="leader"></span><span class="time">Add hours</span></div>
+          </div>
+          <div class="hours-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+            Placeholder hours &mdash; drop in Daily Edition&rsquo;s real open &amp; close times.
+          </div>
+        </div>
+
+        <div class="hours-aside reveal">
+          <span class="bigcup" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <g class="steam" stroke-width="2.6">
+                <path d="M25 15c-2-2.6 2-4.4 0-7"/>
+                <path d="M32 15c-2-2.6 2-4.4 0-7"/>
+                <path d="M39 15c-2-2.6 2-4.4 0-7"/>
+              </g>
+              <path d="M14 26h34v9a15 15 0 0 1-15 15h-4a15 15 0 0 1-15-15z"/>
+              <path d="M48 29h4a6 6 0 0 1 0 12h-4"/>
+              <path d="M12 57h40"/>
+            </svg>
+          </span>
+          <h4>Best way to be sure? Give us a ring.</h4>
+          <p>Call ahead for today&rsquo;s hours, a large order, or to ask what&rsquo;s fresh out of the oven.</p>
+          <a class="btn btn-primary" href="tel:+12055278007">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg>
+            Call (205) 527-8007
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COLOPHON / FOOTER ===================== -->
+  <footer class="colophon">
+    <div class="wrap">
+      <div class="col-grid">
+        <div>
+          <div class="col-name serif">Daily Edition</div>
+          <p class="col-tag">&ldquo;A neighborhood coffee bar &mdash; poured fresh every morning in Homewood.&rdquo;</p>
+        </div>
+        <div>
+          <div class="col-h">Find Us</div>
+          <div class="col-list">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Daily+Edition+186+Oxmoor+Rd+Homewood+AL+35209" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              186 Oxmoor Rd, Ste 116<br>Homewood, AL 35209
+            </a>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+              Homewood &amp; greater Birmingham
+            </span>
+          </div>
+        </div>
+        <div>
+          <div class="col-h">Get In Touch</div>
+          <div class="col-list">
+            <a href="tel:+12055278007">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg>
+              (205) 527-8007
+            </a>
+            <a href="#menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+              See the Menu
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="col-foot">
+        <span>&copy; <span id="year">2026</span> Daily Edition &middot; Homewood, Alabama</span>
+        <span>Website preview &middot; built to order</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var root = document.documentElement;
+      root.classList.add('has-js');
+
+      /* ---- Live dateline: makes it literally today's edition ---- */
+      try{
+        var d = new Date();
+        var fmt = d.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' });
+        var el = document.getElementById('dateline');
+        if(el){ el.textContent = fmt; }
+      }catch(e){ /* keep static fallback text */ }
+
+      var yr = document.getElementById('year');
+      if(yr){ yr.textContent = new Date().getFullYear(); }
+
+      /* ---- Theme toggle (persisted) ---- */
+      var toggle = document.getElementById('themeToggle');
+      var stored = null;
+      try{ stored = localStorage.getItem('de-theme'); }catch(e){}
+      if(stored === 'light' || stored === 'dark'){ root.setAttribute('data-theme', stored); }
+
+      function currentIsDark(){
+        var attr = root.getAttribute('data-theme');
+        if(attr){ return attr === 'dark'; }
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+      function syncLabel(){
+        if(!toggle) return;
+        toggle.setAttribute('aria-label', currentIsDark() ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+      syncLabel();
+
+      if(toggle){
+        toggle.addEventListener('click', function(){
+          var next = currentIsDark() ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try{ localStorage.setItem('de-theme', next); }catch(e){}
+          syncLabel();
+        });
+      }
+
+      /* ---- Scroll reveal (progressive, with a safety net) ---- */
+      var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+      function revealAll(){ reveals.forEach(function(n){ n.classList.add('in'); }); }
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(reduce || !('IntersectionObserver' in window)){
+        revealAll();
+      } else {
+        var ioFired = false;
+        var io = new IntersectionObserver(function(entries){
+          ioFired = true;
+          entries.forEach(function(en){
+            if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+          });
+        }, { threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+        reveals.forEach(function(n){ io.observe(n); });
+        /* If the observer never reports (e.g. a stalled/hidden renderer),
+           make sure content is never left permanently invisible. */
+        setTimeout(function(){ if(!ioFired){ revealAll(); } }, 1600);
+      }
+    })();
+  </script>
+</body>
+</html>
