@@ -1,18 +1,16 @@
 # Underdog parlay agent
 
 Ranks 4-6 leg Underdog Fantasy pick'em parlays by combined win probability,
-built from player-prop data you copy over by hand.
+built from Underdog's own Higher/Lower prop odds, copied over by hand.
 
-## Why manual entry instead of auto-scanning Linemate
+## Why manual entry instead of auto-scanning the app
 
-Linemate is a mobile-only app with no public API or scrapeable web
-version, and Underdog doesn't expose a public API either. Automating
-either would mean intercepting the app's private network traffic from
-your phone and calling an undocumented API, which risks violating their
-Terms of Service and getting your account flagged -- not something this
-tool does. Instead, you paste in the numbers Linemate already shows you
-(the probability / hit-rate for each pick), and this tool handles the
-combinatorics of building the best parlay.
+Underdog doesn't expose a public API, and this environment has no general
+internet access anyway, so nothing here could auto-fetch even if Underdog
+did have one. Instead, you paste in the numbers Underdog already shows you
+on each player's pick screen (the Higher/Lower payout multipliers), and
+this tool de-vigs them into a probability and handles the combinatorics of
+building the best parlay.
 
 ## Usage
 
@@ -24,10 +22,13 @@ combinatorics of building the best parlay.
    | `team` / `opponent` | for your own reference |
    | `game_id` | any string shared by picks in the same game (used to cap correlated legs) |
    | `sport` | for your own reference |
-   | `stat` | e.g. `Points`, `Rebounds+Assists` |
+   | `stat` | e.g. `Points`, `Total Bases`, `Hits+Runs+RBIs` |
    | `line` | the prop line |
-   | `side` | `higher` or `lower` |
-   | `probability` | Linemate's probability/hit-rate for that side, as a decimal (`0.68`, not `68`) |
+   | `higher_multiplier` / `lower_multiplier` | Underdog's own payout multipliers for each side, straight off the app (e.g. `1.43` and `0.65`). The favored side's implied probability is de-vigged from the pair automatically -- you don't pick a side yourself. |
+   | `probability` / `side` | only needed when Underdog only quotes one side (e.g. a home run prop with no Lower option) -- there's nothing to de-vig against, so type in your own estimate as a decimal (`0.14`, not `14`) and the side (`higher`/`lower`) it applies to. Leave both multiplier columns blank on that row. |
+
+   Each row needs *either* both multiplier columns *or* both
+   `probability`/`side` filled in -- not all four.
 
 2. (Optional) Fill in `payouts.example.json` with Underdog's *current*
    payout multipliers for 4/5/6-pick entries -- copy them from the app,
@@ -50,14 +51,19 @@ combinatorics of building the best parlay.
      combinatorics fast (a large prop list has a huge number of 6-leg
      combinations)
 
-## Caveat: this is a ranking tool, not a probability guarantee
+## Caveat: this ranks Underdog's own price, it doesn't find an edge
 
-Combined probability is the product of the individual probabilities,
-which assumes each leg is independent. Legs from the same game usually
-aren't (e.g. two players' point totals in a blowout move together), so
-`--max-per-game` limits how many legs can come from one game, but it
-doesn't correct for correlation. Treat the output as "which of these
-combinations looks strongest," not a guaranteed hit rate.
+The probability for each leg is de-vigged straight from Underdog's own
+Higher/Lower multipliers, so this tells you which combination of picks is
+statistically likeliest to hit *according to Underdog's own pricing* --
+it can't surface value Underdog itself hasn't already priced in, since
+it's using their number, not an independent model. It also multiplies
+individual probabilities together, which assumes each leg is independent.
+Legs from the same game usually aren't (two players' stats in a blowout
+move together), so `--max-per-game` limits how many legs can come from
+one game, but doesn't correct for the correlation. Treat the output as
+"which of these combinations looks strongest by Underdog's own numbers,"
+not a guaranteed hit rate or a source of edge.
 
 ## If you ever want to automate data entry
 
@@ -66,10 +72,10 @@ couldn't build or test a live scraper even for a source that did have
 one. If you want to reduce the manual-paste step later, the realistic
 options, roughly in order of how much ToS/account risk they carry:
 
-- Capture Linemate's app traffic yourself (e.g. with Proxyman/Charles on
+- Capture Underdog's app traffic yourself (e.g. with Proxyman/Charles on
   your phone) to find its private API, then share the endpoint/response
-  shape so a small authenticated client can be added here -- still
-  against most apps' ToS, at your own risk.
-- Use a legitimate public odds API (e.g. the-odds-api.com) as a
-  probability source instead of Linemate, if its player-prop coverage is
-  good enough for your sports.
+  shape so a small authenticated client can be added here -- against
+  Underdog's ToS, at your own risk (including the account itself).
+- Use a legitimate public odds API (e.g. the-odds-api.com) as an
+  independent probability source to compare against Underdog's price --
+  player-prop coverage typically requires a paid tier (~$99+/month).

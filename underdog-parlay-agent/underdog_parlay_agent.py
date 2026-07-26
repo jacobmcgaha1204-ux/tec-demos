@@ -2,14 +2,15 @@
 """
 Underdog parlay agent.
 
-Given a list of player-prop picks with win probabilities (e.g. copied by
-hand from Linemate's hit-rate/probability numbers), find the highest
-combined-probability 4-6 leg parlays for Underdog Fantasy pick'em.
+Given a list of player props copied from the Underdog app -- either its
+own Higher/Lower payout multipliers, or a probability you've entered
+yourself -- find the highest combined-probability 4-6 leg parlays for
+Underdog Fantasy pick'em.
 
 Data is entered manually via a CSV -- see props.example.csv. There is no
-live data source wired up: Linemate has no public API or web app to pull
-from (mobile-app-only, and its site is behind bot protection), and
-Underdog doesn't expose one either.
+live data source wired up: this environment has no general internet
+access, and neither Underdog nor Linemate expose a public API to pull
+from anyway.
 """
 import argparse
 import csv
@@ -18,7 +19,49 @@ import json
 import sys
 from collections import defaultdict
 
-REQUIRED_COLUMNS = ["player", "stat", "line", "side", "probability", "game_id"]
+REQUIRED_COLUMNS = ["player", "stat", "line", "game_id"]
+
+
+def resolve_probability(row, line_no):
+    """Return (probability, side) for one prop row.
+
+    Either both higher_multiplier and lower_multiplier are given, in which
+    case Underdog's own implied probability is de-vigged from the pair and
+    the favored side is picked automatically, or probability and side are
+    given directly (for single-sided lines Underdog doesn't quote both ways
+    of, e.g. home runs -- there's nothing to de-vig against, so type in
+    your own estimate).
+    """
+    higher_m = (row.get("higher_multiplier") or "").strip()
+    lower_m = (row.get("lower_multiplier") or "").strip()
+    prob_raw = (row.get("probability") or "").strip()
+    side_raw = (row.get("side") or "").strip().lower()
+
+    if higher_m and lower_m:
+        try:
+            higher_mult, lower_mult = float(higher_m), float(lower_m)
+        except ValueError:
+            sys.exit(f"line {line_no}: multipliers must be numbers, got {higher_m!r}/{lower_m!r}")
+        inv_higher, inv_lower = 1 / higher_mult, 1 / lower_mult
+        total = inv_higher + inv_lower
+        prob_higher = inv_higher / total
+        if prob_higher >= 0.5:
+            return prob_higher, "higher"
+        return 1 - prob_higher, "lower"
+
+    if prob_raw and side_raw:
+        try:
+            prob = float(prob_raw)
+        except ValueError:
+            sys.exit(f"line {line_no}: probability {prob_raw!r} is not a number")
+        if not 0 < prob < 1:
+            sys.exit(f"line {line_no}: probability {prob} must be between 0 and 1 (use 0.71, not 71)")
+        return prob, side_raw
+
+    sys.exit(
+        f"line {line_no}: need either both higher_multiplier and lower_multiplier, "
+        "or both probability and side"
+    )
 
 
 def load_props(path):
@@ -29,14 +72,10 @@ def load_props(path):
         if missing:
             sys.exit(f"props file is missing required column(s): {', '.join(missing)}")
         for i, row in enumerate(reader, start=2):
-            try:
-                prob = float(row["probability"])
-            except ValueError:
-                sys.exit(f"line {i}: probability {row['probability']!r} is not a number")
-            if not 0 < prob < 1:
-                sys.exit(f"line {i}: probability {prob} must be between 0 and 1 (use 0.71, not 71)")
+            prob, side = resolve_probability(row, i)
             row["probability"] = prob
-            row["label"] = f'{row["player"]} {row["side"]} {row["line"]} {row["stat"]}'
+            row["side"] = side
+            row["label"] = f'{row["player"]} {side} {row["line"]} {row["stat"]}'
             props.append(row)
     if not props:
         sys.exit("props file has no rows")
@@ -138,9 +177,12 @@ def main():
 
     print(f"\nconsidering {len(props)} prop(s) after filtering\n")
     print(
-        "NOTE: combined probability multiplies individual probabilities and assumes\n"
-        "independence. Legs from the same game are correlated (positively or\n"
-        "negatively) even when --max-per-game caps them, so treat this as a ranking\n"
+        "NOTE: per-leg probabilities are de-vigged from Underdog's own Higher/Lower\n"
+        "multipliers (or your own manual estimate), so this ranks which combination\n"
+        "is statistically likeliest to hit -- it is Underdog's own price, not an\n"
+        "independent edge over it. Combined probability also multiplies individual\n"
+        "probabilities and assumes independence; legs from the same game are\n"
+        "correlated even when --max-per-game caps them. Treat this as a ranking\n"
         "tool, not a guaranteed probability.\n"
     )
 
