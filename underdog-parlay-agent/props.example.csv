@@ -1,0 +1,13 @@
+player,team,opponent,game_id,sport,stat,line,side,probability
+Jalen Brunson,NYK,BOS,NYK@BOS_2026-07-26,NBA,Points,27.5,higher,0.68
+Jayson Tatum,BOS,NYK,NYK@BOS_2026-07-26,NBA,Points,29.5,higher,0.64
+Shai Gilgeous-Alexander,OKC,DEN,OKC@DEN_2026-07-26,NBA,Points,31.5,higher,0.72
+Nikola Jokic,DEN,OKC,OKC@DEN_2026-07-26,NBA,Rebounds,12.5,higher,0.70
+Tyrese Haliburton,IND,MIA,IND@MIA_2026-07-26,NBA,Assists,9.5,higher,0.66
+Bam Adebayo,MIA,IND,IND@MIA_2026-07-26,NBA,Points+Rebounds,32.5,lower,0.58
+Devin Booker,PHX,LAL,PHX@LAL_2026-07-26,NBA,Points,26.5,higher,0.61
+LeBron James,LAL,PHX,PHX@LAL_2026-07-26,NBA,Assists,7.5,higher,0.63
+Anthony Edwards,MIN,DAL,MIN@DAL_2026-07-26,NBA,Points,28.5,higher,0.67
+Kyrie Irving,DAL,MIN,MIN@DAL_2026-07-26,NBA,Points,24.5,higher,0.59
+Giannis Antetokounmpo,MIL,CHI,MIL@CHI_2026-07-26,NBA,Points+Rebounds,38.5,higher,0.69
+Coby White,CHI,MIL,MIL@CHI_2026-07-26,NBA,Points,19.5,higher,0.56
