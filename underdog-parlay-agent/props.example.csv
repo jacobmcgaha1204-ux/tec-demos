@@ -1,0 +1,15 @@
+player,team,opponent,game_id,sport,stat,line,higher_multiplier,lower_multiplier,probability,side
+Shohei Ohtani,LAD,NYM,LAD@NYM_2026-07-26,MLB,Hits+Runs+RBIs,0.5,1.43,0.65,,
+Shohei Ohtani,LAD,NYM,LAD@NYM_2026-07-26,MLB,Total Bases,0.5,1.74,0.61,,
+Shohei Ohtani,LAD,NYM,LAD@NYM_2026-07-26,MLB,Home Runs,0.5,,,0.14,higher
+Francisco Lindor,NYM,LAD,LAD@NYM_2026-07-26,MLB,Hits,0.5,1.35,0.72,,
+Mookie Betts,LAD,NYM,LAD@NYM_2026-07-26,MLB,Total Bases,1.5,1.62,0.68,,
+Pete Alonso,NYM,LAD,LAD@NYM_2026-07-26,MLB,Hits+Runs+RBIs,1.5,1.55,0.70,,
+Juan Soto,NYM,LAD,LAD@NYM_2026-07-26,MLB,Total Bases,1.5,1.58,0.69,,
+Freddie Freeman,LAD,NYM,LAD@NYM_2026-07-26,MLB,Hits,0.5,1.29,0.78,,
+Aaron Judge,NYY,BOS,NYY@BOS_2026-07-26,MLB,Total Bases,1.5,1.51,0.71,,
+Rafael Devers,BOS,NYY,NYY@BOS_2026-07-26,MLB,Hits+Runs+RBIs,1.5,1.60,0.66,,
+Ronald Acuna Jr.,ATL,PHI,ATL@PHI_2026-07-26,MLB,Total Bases,1.5,1.48,0.73,,
+Bryce Harper,PHI,ATL,ATL@PHI_2026-07-26,MLB,Hits,0.5,1.32,0.75,,
+Corbin Carroll,ARI,SD,ARI@SD_2026-07-26,MLB,Hits+Runs+RBIs,1.5,1.57,0.68,,
+Fernando Tatis Jr.,SD,ARI,ARI@SD_2026-07-26,MLB,Total Bases,1.5,1.53,0.70,,
